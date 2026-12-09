@@ -1,0 +1,10 @@
+services:
+  frontend:
+    image: vins67/example-frontend
+    ports:
+      - "5001:5001"
+
+  backend:
+    image: vins67/example-backend
+    ports:
+      - "8080:8080"
