@@ -8,3 +8,8 @@ services:
     image: vins67/example-backend
     ports:
       - "8080:8080"
+    environment:
+      - REDIS_HOST=redis
+    restart: unless-stopped
+  redis:
+    image: redis:alpine
