@@ -3,8 +3,26 @@ services:
     image: vins67/example-frontend
     ports:
       - "5001:5001"
-
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+        - POSTGRES_PASSWORD=example
+    container_name:  db_backend
   backend:
     image: vins67/example-backend
+    restart: unless-stopped
     ports:
       - "8080:8080"
+    environment:
+      - REDIS_HOST=redis
+      - POSTGRES_HOST=db
+      - POSTGRES_PASSWORD=example
+      - POSTGRES_USER=postgres
+      - POSTGRES_DATABASE=postgres
+    depends_on:
+      - db
+  redis:
+    image: redis:alpine
+    
+      
