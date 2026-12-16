@@ -1,8 +1,6 @@
 services:
   frontend:
     image: vins67/example-frontend:nginx
-    ports:
-      - "5001:5001"
   db:
     image: postgres:18
     restart: unless-stopped
@@ -14,8 +12,6 @@ services:
   backend:
     image: vins67/example-backend
     restart: unless-stopped
-    ports:
-      - "8080:8080"
     environment:
       - REDIS_HOST=redis
       - POSTGRES_HOST=db
