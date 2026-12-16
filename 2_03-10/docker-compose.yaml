@@ -9,6 +9,8 @@ services:
     environment:
         - POSTGRES_PASSWORD=example
     container_name:  db_backend
+    volumes:
+      - ./database:/var/lib/postgresql
   backend:
     image: vins67/example-backend
     restart: unless-stopped
