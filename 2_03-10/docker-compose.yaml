@@ -1,6 +1,6 @@
 services:
   frontend:
-    image: vins67/example-frontend
+    image: vins67/example-frontend:nginx
     ports:
       - "5001:5001"
   db:
@@ -22,6 +22,7 @@ services:
       - POSTGRES_PASSWORD=example
       - POSTGRES_USER=postgres
       - POSTGRES_DATABASE=postgres
+      - REQUEST_ORIGIN=http://localhost:8000
     depends_on:
       - db
   redis:
